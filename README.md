@@ -12,7 +12,7 @@
 - Vite 8
 - ESLint (typescript-eslint, react-hooks) и Prettier
 - Vitest и Testing Library
-- husky и lint-staged: проверки перед коммитом
+- husky и lint-staged: проверки перед коммитом и перед отправкой в GitHub
 
 Установлены и будут подключены по плану: React Router (маршруты), TanStack Query (серверное состояние), Zustand (клиентское состояние), React Hook Form и Zod (формы и схемы), MSW (мок-API).
 
@@ -62,7 +62,11 @@ src/
 
 - Алиас `@` указывает на `src`: `import { x } from '@/shared/lib/x'`.
 - Тесты лежат рядом с кодом: `Component.tsx` и `Component.test.tsx`. Сквозные тесты Playwright будут в папке `e2e/`.
-- Код форматирует Prettier: одинарные кавычки, без точек с запятой. Перед коммитом husky запускает lint-staged, и ESLint с Prettier обрабатывают изменённые файлы.
+- Код форматирует Prettier: одинарные кавычки, без точек с запятой.
+- Git-хуки (husky) ставятся сами после `npm install`:
+  - перед коммитом (`pre-commit`) lint-staged запускает ESLint и Prettier по изменённым файлам;
+  - перед `git push` (`pre-push`) выполняются `npm run typecheck` и `npm run test:run`.
+  - если проверка не проходит, коммит или отправка отменяются; те же проверки повторяет CI.
 - Менеджер пакетов один, npm. Файл `package-lock.json` коммитится, в CI зависимости ставятся командой `npm ci`.
 - Изменения попадают в `main` через pull request из веток вида `feat/...`, `fix/...`, `chore/...`.
 
