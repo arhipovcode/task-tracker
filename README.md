@@ -1,73 +1,79 @@
-# React + TypeScript + Vite
+# Task Tracker (Mini-Linear)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Учебный таск-трекер в духе Linear: доска задач, список, командная палитра, оптимистичные обновления. Проект нужен для практики React на уровне senior: от настройки инструментов и CI до производительности, доступности и миграции на Next.js.
 
-Currently, two official plugins are available:
+## Статус
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Основа проекта готова: Vite, TypeScript в строгом режиме, ESLint, Prettier, Vitest и git-хуки. Само приложение пока заглушка с заголовком. Дальше по плану: CI, данные и мок-API, доска задач.
 
-## React Compiler
+## Стек
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 и TypeScript (strict)
+- Vite 8
+- ESLint (typescript-eslint, react-hooks) и Prettier
+- Vitest и Testing Library
+- husky и lint-staged: проверки перед коммитом
 
-## Expanding the ESLint configuration
+Установлены и будут подключены по плану: React Router (маршруты), TanStack Query (серверное состояние), Zustand (клиентское состояние), React Hook Form и Zod (формы и схемы), MSW (мок-API).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Быстрый старт
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Нужны Node.js 22 (подойдёт 20.19 и новее) и npm.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone <адрес-репозитория>
+cd task-tracker
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Приложение откроется на http://localhost:5173.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Скрипты
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `npm run dev`: сервер разработки с HMR
+- `npm run build`: проверка типов и сборка в `dist/`
+- `npm run preview`: локальный просмотр собранной версии
+- `npm run lint`: ESLint
+- `npm run typecheck`: проверка типов (`tsc -b`)
+- `npm test`: Vitest в режиме наблюдения
+- `npm run test:run`: разовый запуск тестов, его же вызывает CI
+- `npm run format`: форматирование Prettier
+- `npm run format:check`: проверка форматирования без изменений
+
+Полная проверка перед pull request:
+
+```bash
+npm run lint && npm run format:check && npm run typecheck && npm run test:run && npm run build
 ```
+
+## Структура
+
+```text
+src/
+  App.tsx          корневой компонент
+  main.tsx         точка входа
+  test/setup.ts    настройка тестов: jest-dom и очистка после каждого теста
+```
+
+По мере роста проекта появятся папки `app/` (роутер и провайдеры), `features/` (код по функциональным областям), `shared/` (общие компоненты и утилиты) и `mocks/` (MSW).
+
+## Соглашения
+
+- Алиас `@` указывает на `src`: `import { x } from '@/shared/lib/x'`.
+- Тесты лежат рядом с кодом: `Component.tsx` и `Component.test.tsx`. Сквозные тесты Playwright будут в папке `e2e/`.
+- Код форматирует Prettier: одинарные кавычки, без точек с запятой. Перед коммитом husky запускает lint-staged, и ESLint с Prettier обрабатывают изменённые файлы.
+- Менеджер пакетов один, npm. Файл `package-lock.json` коммитится, в CI зависимости ставятся командой `npm ci`.
+- Изменения попадают в `main` через pull request из веток вида `feat/...`, `fix/...`, `chore/...`.
+
+## План работ
+
+- [x] Настройка проекта: Vite, TypeScript strict, ESLint, Prettier, Vitest, husky
+- [ ] CI в GitHub Actions, защита ветки `main`, деплой с превью
+- [ ] Данные: схемы Zod, мок-API на MSW, список задач на TanStack Query
+- [ ] Доска, создание задачи, тесты компонентов и e2e
+- [ ] Drag-and-drop, оптимистичные обновления, виртуализация, фильтры в адресе
+- [ ] Командная палитра, доступность, дизайн-система и Storybook
+- [ ] Роли и права, обработка ошибок, мониторинг
+- [ ] Realtime, редактор с упоминаниями, undo и redo
+- [ ] Бюджет бандла, миграция на Next.js, офлайн-режим и локализация
