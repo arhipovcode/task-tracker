@@ -1,5 +1,5 @@
 function App() {
-  return <h1>Task Tracker</h1>
+  return <h1>Mini-Linear</h1>
 }
 
 export default App

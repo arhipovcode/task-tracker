@@ -12,7 +12,8 @@
     "test": "vitest",
     "test:run": "vitest run --passWithNoTests",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",
@@ -49,5 +50,12 @@
     "typescript-eslint": "^8.73.0",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,yml}": "prettier --write"
   }
 }
