@@ -5,6 +5,7 @@
 ## Статус
 
 Основа проекта готова: Vite, TypeScript в строгом режиме, ESLint, Prettier, Vitest и git-хуки. Само приложение пока заглушка с заголовком. Дальше по плану: CI, данные и мок-API, доска задач.
+Демо: https://task-tracker.arhipovmia.workers.dev
 
 ## Стек
 
